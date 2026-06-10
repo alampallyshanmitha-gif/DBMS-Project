@@ -1,0 +1,295 @@
+Now sales.h<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Sales Management</title>
+<!-- BOOTSTRAP CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet"
+    href="css/dashboard.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>PharmaCare</h2>
+
+        <ul>
+
+            <li onclick="window.location='dashboard.html'">
+                <i class="fa-solid fa-chart-line"></i>
+                Dashboard
+            </li>
+
+            <li onclick="window.location='medicines.html'">
+                <i class="fa-solid fa-capsules"></i>
+                Medicines
+            </li>
+
+            <li class="active">
+                <i class="fa-solid fa-cart-shopping"></i>
+                Sales
+            </li>
+
+            <li onclick="window.location='customers.html'">
+                <i class="fa-solid fa-users"></i>
+                Customers
+            </li>
+
+            <li onclick="window.location='suppliers.html'">
+                <i class="fa-solid fa-truck"></i>
+                Suppliers
+            </li>
+
+            <li onclick="window.location='purchases.html'">
+                <i class="fa-solid fa-cart-plus"></i>
+                Purchases
+            </li>
+
+            <li onclick="window.location='reports.html'">
+                <i class="fa-solid fa-file"></i>
+                Reports
+            </li>
+
+            <li onclick="window.location='index.html'">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Login
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main-content">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <h1>Sales Management</h1>
+
+            <div class="admin"
+            onclick="window.location='index.html'"
+            style="cursor:pointer;">
+
+                <i class="fa-solid fa-user"></i>
+                Admin
+
+            </div>
+
+        </div>
+
+        <!-- SALES CARDS -->
+
+        <div class="cards">
+
+            <div class="card blue">
+
+                <div>
+
+                    <h3>Total Sales</h3>
+
+                    <h1 id="totalSales">0</h1>
+
+                </div>
+
+                <i class="fa-solid fa-money-bill"></i>
+
+            </div>
+
+            <div class="card green">
+
+                <div>
+
+                    <h3>Daily Sales</h3>
+
+                    <h1 id="dailySales">0</h1>
+
+                </div>
+
+                <i class="fa-solid fa-calendar-day"></i>
+
+            </div>
+
+            <div class="card orange">
+
+                <div>
+
+                    <h3>Monthly Sales</h3>
+
+                    <h1 id="monthlySales">0</h1>
+
+                </div>
+
+                <i class="fa-solid fa-calendar"></i>
+
+            </div>
+
+            <div class="card red">
+
+                <div>
+
+                    <h3>Yearly Sales</h3>
+
+                    <h1 id="yearlySales">0</h1>
+
+                </div>
+
+                <i class="fa-solid fa-chart-line"></i>
+
+            </div>
+
+        </div>
+
+        <!-- ADD SALE -->
+
+        <div class="form-container">
+
+            <h2>Add Sale</h2>
+
+            <form id="saleForm">
+
+                <input type="number"
+                id="medicine_id"
+                placeholder="Medicine ID"
+                required>
+
+                <input type="number"
+                id="quantity_sold"
+                placeholder="Quantity Sold"
+                required>
+
+                <input type="number"
+                id="total_amount"
+                placeholder="Total Amount"
+                required>
+
+                <input type="date"
+                id="sale_date"
+                required>
+
+                <input type="text"
+                id="customer_name"
+                placeholder="Customer Name"
+                required>
+
+                <button type="submit">
+
+                    Add Sale
+
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- CHARTS -->
+
+        <div class="charts">
+
+            <div class="chart-box">
+
+                <h2>Monthly Sales Report</h2>
+
+                <canvas id="monthlyChart"></canvas>
+
+            </div>
+
+            <div class="chart-box">
+
+                <h2>Yearly Sales Report</h2>
+
+                <canvas id="yearlyChart"></canvas>
+
+            </div>
+
+        </div>
+
+        <!-- TABLES -->
+
+        <div class="tables">
+
+            <!-- RECENT SALES -->
+
+            <div class="table-box">
+
+                <h2>Recent Sales</h2>
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Customer</th>
+                            <th>Total</th>
+                            <th>Date</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="recentSalesTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- ALL SALES -->
+
+            <div class="table-box">
+
+                <h2>All Sales</h2>
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+                            <th>Medicine</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                            <th>Date</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="salesTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="js/sales.js"></script>
+
+</body>
+
+</html>
